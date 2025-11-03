@@ -1,0 +1,108 @@
+:root {
+  /* Typography */
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Color palette (centralized) - change these to tweak the entire app) */
+  --bg: #f6f8fb;           /* page background */
+  --card-bg: #ffffff;      /* card / panel backgrounds */
+  --primary: #0b3d91;     /* primary / header */
+  --accent: #ff7a59;      /* accent / buttons */
+  --muted: #97a0b8;       /* muted text / borders */
+  --text: #0f1724;        /* main text color */
+  --on-primary: #ffffff;  /* text on primary */
+  --overlay: rgba(11,61,145,0.7);
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+/* Animations & transitions */
+:root {
+  --ease-quick: 160ms cubic-bezier(.2,.9,.2,1);
+  --ease-default: 280ms cubic-bezier(.2,.8,.2,1);
+  --ease-slow: 420ms cubic-bezier(.2,.7,.2,1);
+}
+
+/* Page load fade-in */
+/* Disable page-load animation for a calmer experience */
+body {
+  opacity: 1;
+  background-color: var(--bg);
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Links and buttons */
+a, button {
+  transition: color var(--ease-quick), background-color var(--ease-quick), transform var(--ease-quick), box-shadow var(--ease-default);
+}
+
+/* Remove motion on hover for buttons/links to keep things static */
+button:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Utility entrance animations */
+.fade-in { animation: none; }
+.slide-up { animation: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Smooth anchor scrolling for section navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--primary);
+  cursor: pointer;
+  transition: border-color 0.25s;
+  color: var(--on-primary);
+}
+button:hover {
+  border-color: rgba(0,0,0,0.06);
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
